@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuiz Fardhu Ain: Jenis Najis &amp; Wudu'</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-subtle: #f8faf9;
+      --border: #dce4df;
+      --ink: #17231d;
+      --muted: #52635a;
+      --brand: #0f766e;
+      --brand-hover: #0d625b;
+      --brand-soft: #e6f4f1;
+      --brand-ink: #ffffff;
+      --correct-ink: #166534;
+      --correct-bg: #dcfce7;
+      --correct-border: #86efac;
+      --wrong-ink: #991b1b;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #fca5a5;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 35, 28, 0.06), 0 1px 2px rgba(15, 35, 28, 0.04);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 32px 24px 56px;
+      }
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.925rem;
+      color: var(--muted);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 28px;
+      }
+    }
+
+    .topic-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .question-text {
+      margin: 0 0 8px;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .question-note {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: 0.975rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--brand);
+      background: var(--surface-subtle);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    .option-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .option-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-ink);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--correct-ink);
+      border-color: var(--correct-ink);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-ink);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--wrong-ink);
+      border-color: var(--wrong-ink);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .feedback-box.is-correct {
+      background: #f0fdf4;
+      border-color: var(--correct-border);
+    }
+
+    .feedback-box.is-wrong {
+      background: #fef2f2;
+      border-color: var(--wrong-border);
+    }
+
+    .feedback-title {
+      margin: 0 0 4px;
+      font-size: 0.925rem;
+      font-weight: 700;
+    }
+
+    .feedback-box.is-correct .feedback-title {
+      color: var(--correct-ink);
+    }
+
+    .feedback-box.is-wrong .feedback-title {
+      color: var(--wrong-ink);
+    }
+
+    .feedback-body {
+      margin: 0;
+      font-size: 0.925rem;
+      color: var(--ink);
+    }
+
+    .actions-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Results Screen */
+    .result-summary {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      margin-bottom: 12px;
+    }
+
+    .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-total {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .result-heading {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .result-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .review-title {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-item {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .review-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .review-q-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .status-tag.is-correct {
+      background: var(--correct-bg);
+      color: var(--correct-ink);
+    }
+
+    .status-tag.is-wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong-ink);
+    }
+
+    .review-q-text {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .review-answer-line {
+      margin: 0 0 4px;
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .review-exp {
+      margin: 6px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .result-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <h1>Kuiz Fardhu Ain: Jenis Najis &amp; Wudu'</h1>
+          <p class="subtitle">Aras Sederhana &middot; 7 Soalan Objektif</p>
+        </div>
+      </div>
+      <div id="progress-container">
+        <div class="progress-meta">
+          <span id="progress-label">Soalan 1 / 7</span>
+          <span id="score-live">Skor: 0</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="quiz-card" class="card" aria-live="polite">
+        <span id="topic-badge" class="topic-badge"></span>
+        <h2 id="question-text" class="question-text"></h2>
+        <p id="question-note" class="question-note hidden"></p>
+        <div id="options-list" class="options-list" role="group" aria-label="Pilihan jawapan"></div>
+        <div id="feedback-box" class="feedback-box hidden">
+          <p id="feedback-title" class="feedback-title"></p>
+          <p id="feedback-body" class="feedback-body"></p>
+        </div>
+        <div id="actions-row" class="actions-row hidden">
+          <button id="next-btn" type="button" class="btn btn-primary"></button>
+        </div>
+      </section>
+
+      <section id="result-card" class="card hidden">
+        <div class="result-summary">
+          <div class="score-pill">
+            <span id="final-score" class="score-num">0</span>
+            <span id="final-total" class="score-total">/ 7</span>
+          </div>
+          <h2 id="result-heading" class="result-heading"></h2>
+          <p id="result-desc" class="result-desc"></p>
+        </div>
+
+        <h3 class="review-title">Semakan Jawapan</h3>
+        <div id="review-list" class="review-list"></div>
+
+        <div class="result-actions">
+          <button id="restart-btn" type="button" class="btn btn-primary">Ulang Kuiz</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        topic: "Bahagian A: Jenis Najis",
+        question: "Antara berikut, situasi manakah yang dikategorikan sebagai Najis Mukhaffafah (najis ringan)?",
+        options: [
+          "Air kencing bayi perempuan berumur 1 tahun yang hanya minum susu ibu.",
+          "Air kencing bayi lelaki berumur 1 tahun 6 bulan yang hanya minum susu ibu.",
+          "Air kencing bayi lelaki berumur 1 tahun yang sudah makan bubur nasi.",
+          "Muntah bayi lelaki berumur 6 bulan yang hanya minum susu ibu."
+        ],
+        correctIndex: 1,
+        explanation: "Syarat Najis Mukhaffafah ialah air kencing bayi lelaki berumur bawah 2 tahun yang hanya minum susu ibu sahaja."
+      },
+      {
+        topic: "Bahagian A: Jenis Najis",
+        question: "Ahmad mendapati terdapat kesan najis kering di atas lantai yang sudah tidak kelihatan rupa, bau, dan warnanya. Apakah jenis najis tersebut dan bagaimanakah cara menyucikannya?",
+        options: [
+          "Najis 'Ainiyah; perlu disertu dengan air tanah dan air mutlak.",
+          "Najis Hukmiyah; memadai dengan mengalirkan air mutlak ke atas tempat tersebut.",
+          "Najis Mukhaffafah; memadai dengan merenjiskan air mutlak.",
+          "Najis Mughallazah; perlu dibasuh 7 kali dengan air mutlak."
+        ],
+        correctIndex: 1,
+        explanation: "Najis yang tidak lagi kelihatan rupa, bau, dan rasanya dipanggil Najis Hukmiyah. Cukup dengan mengalirkan air mutlak di tempat tersebut."
+      },
+      {
+        topic: "Bahagian A: Jenis Najis",
+        question: "Manakah antara berikut merupakan kaedah yang tepat untuk menyucikan Najis Mughallazah mengikut Mazhab Syafi'i?",
+        options: [
+          "Membasuh sebanyak 7 kali menggunakan air mutlak dan 1 kali menggunakan sabun.",
+          "Mengalirkan air mutlak sehingga hilang bau, warna, dan rasa.",
+          "Membasuh sebanyak 7 kali dengan air mutlak, di mana salah satunya ialah air yang bercampur tanah.",
+          "Merenjiskan air bercampur tanah ke kawasan yang terkena najis."
+        ],
+        correctIndex: 2,
+        explanation: "Najis Mughallazah (anjing/babi) wajib disertu: 1 kali basuhan air tanah dan 6 kali basuhan air mutlak (jumlah 7 kali)."
+      },
+      {
+        topic: "Bahagian B: Wudu'",
+        question: "Antara berikut, manakah yang merupakan susunan Rukun Wudu' yang betul mengikut tertib?",
+        options: [
+          "Niat \u2794 Basuh muka \u2794 Basuh tangan hingga siku \u2794 Sapu kepala \u2794 Basuh kaki hingga buku lali \u2794 Tertib.",
+          "Niat \u2794 Berkumur-kumur \u2794 Basuh muka \u2794 Basuh tangan hingga siku \u2794 Sapu telinga \u2794 Basuh kaki.",
+          "Basuh muka \u2794 Niat \u2794 Basuh tangan hingga siku \u2794 Sapu kepala \u2794 Basuh kaki hingga buku lali \u2794 Tertib.",
+          "Niat \u2794 Basuh muka \u2794 Sapu kepala \u2794 Basuh tangan hingga siku \u2794 Basuh kaki hingga buku lali \u2794 Tertib."
+        ],
+        correctIndex: 0,
+        explanation: "Rukun wudu' ada 6 perkara dan wajib dilakukan mengikut tertib (berurutan). Berkumur dan sapu telinga adalah perkara sunat."
+      },
+      {
+        topic: "Bahagian B: Wudu'",
+        question: "Situasi manakah yang TIDAK membatalkan wudu' seseorang?",
+        options: [
+          "Tertidur dalam keadaan duduk dengan papan punggungnya tetap di atas lantai.",
+          "Menyentuh kemaluan sendiri menggunakan tapak tangan tanpa lapik.",
+          "Bersentuhan kulit antara lelaki dan perempuan yang bukan mahram tanpa lapik.",
+          "Pengsan atau hilang akal buat seketika."
+        ],
+        correctIndex: 0,
+        explanation: "Tidur dalam keadaan tetap papan punggung tidak membatalkan wudu' kerana tiada ruang angin keluar tanpa sedar."
+      },
+      {
+        topic: "Bahagian B: Wudu'",
+        question: "Mengapakah penggunaan cat kuku (pewarna kuku) yang kalis air boleh menyebabkan wudu' tidak sah?",
+        options: [
+          "Kerana ia termasuk dalam kategori najis mutawassitah.",
+          "Kerana ia menghalang air mutlak daripada sampai ke bahagian kuku yang wajib dibasuh.",
+          "Kerana ia mengubah warna air mutlak menjadi air mustakmal.",
+          "Kerana ia hanya dibenarkan untuk wanita yang sedang uzur syar'ie."
+        ],
+        correctIndex: 1,
+        explanation: "Salah satu syarat sah wudu' ialah tiada benda yang menghalang air daripada sampai ke anggota wudu'."
+      },
+      {
+        topic: "Bahagian B: Wudu'",
+        question: "Apakah hukum berkumur-kumur dan memasukkan air ke dalam hidung (istinsyaq) ketika berwudu'?",
+        note: "Pilih jawapan yang paling tepat mengenai hukum asalnya ketika berwudu'.",
+        options: [
+          "Wajib (Rukun Wudu').",
+          "Sunat Muakkad.",
+          "Harus.",
+          "Makruh jika dilakukan secara berlebihan ketika berpuasa."
+        ],
+        correctIndex: 1,
+        explanation: "Hukum asal berkumur dan istinsyaq ketika berwudu' ialah Sunat (Sunat Hai'ah / Muakkad)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+
+    const progressContainer = document.getElementById("progress-container");
+    const progressLabel = document.getElementById("progress-label");
+    const scoreLive = document.getElementById("score-live");
+    const progressFill = document.getElementById("progress-fill");
+
+    const quizCard = document.getElementById("quiz-card");
+    const topicBadge = document.getElementById("topic-badge");
+    const questionText = document.getElementById("question-text");
+    const questionNote = document.getElementById("question-note");
+    const optionsList = document.getElementById("options-list");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackBody = document.getElementById("feedback-body");
+    const actionsRow = document.getElementById("actions-row");
+    const nextBtn = document.getElementById("next-btn");
+
+    const resultCard = document.getElementById("result-card");
+    const finalScore = document.getElementById("final-score");
+    const finalTotal = document.getElementById("final-total");
+    const resultHeading = document.getElementById("result-heading");
+    const resultDesc = document.getElementById("result-desc");
+    const reviewList = document.getElementById("review-list");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+
+      progressLabel.textContent = `Soalan ${currentIndex + 1} / ${total}`;
+      scoreLive.textContent = `Skor: ${score}`;
+      progressFill.style.width = `${((currentIndex) / total) * 100}%`;
+
+      topicBadge.textContent = q.topic;
+      questionText.textContent = `${currentIndex + 1}. ${q.question}`;
+
+      if (q.note) {
+        questionNote.textContent = q.note;
+        questionNote.classList.remove("hidden");
+      } else {
+        questionNote.textContent = "";
+        questionNote.classList.add("hidden");
+      }
+
+      optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const letterSpan = document.createElement("span");
+        letterSpan.className = "option-letter";
+        letterSpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+
+      feedbackBox.className = "feedback-box hidden";
+      actionsRow.classList.add("hidden");
+    }
+
+    function handleAnswer(selectedIndex) {
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+
+      if (isCorrect) {
+        score += 1;
+      }
+
+      userAnswers.push({
+        questionIndex: currentIndex,
+        selectedIndex,
+        isCorrect
+      });
+
+      scoreLive.textContent = `Skor: ${score}`;
+      progressFill.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      const buttons = optionsList.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.classList.add("is-correct");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("is-wrong");
+        }
+      });
+
+      feedbackBox.className = `feedback-box ${isCorrect ? "is-correct" : "is-wrong"}`;
+      feedbackTitle.textContent = isCorrect
+        ? "Jawapan Tepat!"
+        : `Kurang Tepat (Jawapan: ${LETTERS[q.correctIndex]})`;
+      feedbackBody.textContent = q.explanation;
+
+      nextBtn.textContent = currentIndex < QUESTIONS.length - 1
+        ? "Soalan Seterusnya"
+        : "Lihat Keputusan";
+      actionsRow.classList.remove("hidden");
+    }
+
+    function showResults() {
+      quizCard.classList.add("hidden");
+      progressContainer.classList.add("hidden");
+      resultCard.classList.remove("hidden");
+
+      const total = QUESTIONS.length;
+      const pct = Math.round((score / total) * 100);
+
+      finalScore.textContent = score;
+      finalTotal.textContent = `/ ${total}`;
+
+      if (score === total) {
+        resultHeading.textContent = "Cemerlang! Semua Jawapan Tepat";
+        resultDesc.textContent = `Anda memperoleh ${pct}%. Kefahaman anda tentang Jenis Najis dan Wudu' sangat mantap.`;
+      } else if (score >= 5) {
+        resultHeading.textContent = "Bagus! Tahap Penguasaan Baik";
+        resultDesc.textContent = `Anda memperoleh ${pct}%. Semak semula penjelasan di bawah untuk memantapkan lagi ingatan.`;
+      } else {
+        resultHeading.textContent = "Teruskan Usaha!";
+        resultDesc.textContent = `Anda memperoleh ${pct}%. Ulang kaji penjelasan setiap soalan di bawah dan cuba lagi.`;
+      }
+
+      reviewList.innerHTML = "";
+      userAnswers.forEach((entry) => {
+        const q = QUESTIONS[entry.questionIndex];
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        const header = document.createElement("div");
+        header.className = "review-item-header";
+
+        const qNum = document.createElement("span");
+        qNum.className = "review-q-num";
+        qNum.textContent = `Soalan ${entry.questionIndex + 1} · ${q.topic}`;
+
+        const tag = document.createElement("span");
+        tag.className = `status-tag ${entry.isCorrect ? "is-correct" : "is-wrong"}`;
+        tag.textContent = entry.isCorrect ? "Betul" : "Salah";
+
+        header.appendChild(qNum);
+        header.appendChild(tag);
+
+        const qText = document.createElement("p");
+        qText.className = "review-q-text";
+        qText.textContent = q.question;
+
+        const ansLine = document.createElement("p");
+        ansLine.className = "review-answer-line";
+        if (entry.isCorrect) {
+          ansLine.textContent = `Jawapan anda: ${LETTERS[entry.selectedIndex]}. ${q.options[entry.selectedIndex]}`;
+        } else {
+          ansLine.textContent = `Jawapan anda: ${LETTERS[entry.selectedIndex]}. ${q.options[entry.selectedIndex]} | Jawapan tepat: ${LETTERS[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+        }
+
+        const exp = document.createElement("p");
+        exp.className = "review-exp";
+        exp.textContent = q.explanation;
+
+        item.appendChild(header);
+        item.appendChild(qText);
+        item.appendChild(ansLine);
+        item.appendChild(exp);
+        reviewList.appendChild(item);
+      });
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      resultCard.classList.add("hidden");
+      progressContainer.classList.remove("hidden");
+      quizCard.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
